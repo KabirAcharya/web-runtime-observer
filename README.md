@@ -7,7 +7,7 @@ Sparklify is a tiny, zero-dependency visual micro-library that turns an ordinary
 - No dependencies, network requests, cookies, or storage
 - Three built-in color themes
 - Accessible status semantics and reduced-motion support
-- Optional browser details for demo and rendering environments
+- Optional browser and WebGL2 rendering details for demos and rendering environments
 
 ## Launch in 30 seconds
 
@@ -15,7 +15,7 @@ Load the pinned release from jsDelivr:
 
 ```html
 <div id="spark-demo"></div>
-<script src="https://cdn.jsdelivr.net/gh/KabirAcharya/sparklify@v1.2.0/dist/sparklify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/KabirAcharya/sparklify@v1.3.0/dist/sparklify.min.js"></script>
 <script>
   Sparklify.mount({
     target: "#spark-demo",
@@ -38,6 +38,7 @@ Load the pinned release from jsDelivr:
 | `sparkles` | boolean | `true` | Toggle the animated decoration |
 | `sparkleCount` | number | `16` | Sparkle density, clamped from 6 to 32 |
 | `details` | boolean | `false` | Show the current browser and platform |
+| `renderingDetails` | boolean | `false` | Show WebGL2 availability and the public renderer identity |
 
 The library sets `document.documentElement.dataset.sparklify` to `ready` and dispatches a `sparklify:ready` event after each successful mount.
 
@@ -52,7 +53,7 @@ The distributable is written to `dist/sparklify.min.js`.
 
 ## Privacy and security
 
-Sparklify is presentation-only. It makes no network requests and does not read cookies, storage, page content, form values, or authentication data. Optional runtime details are rendered only into the local card.
+Sparklify is presentation-only. It makes no network requests and does not read cookies, storage, page content, form values, or authentication data. Optional runtime and rendering details are rendered only into the local card.
 
 ## License
 

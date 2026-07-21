@@ -1,6 +1,6 @@
-import { normalizeOptions, runtimeSummary } from "./core.js";
+import { normalizeOptions, renderingSummary, runtimeSummary } from "./core.js";
 
-const VERSION = "1.2.0";
+const VERSION = "1.3.0";
 const STYLE_ID = "sparklify-styles";
 
 function installStyles() {
@@ -47,6 +47,13 @@ function mount(options = {}) {
     const details = document.createElement("div");
     details.className = "sparklify-details";
     details.textContent = runtimeSummary();
+    card.appendChild(details);
+  }
+
+  if (config.renderingDetails) {
+    const details = document.createElement("div");
+    details.className = "sparklify-details";
+    details.textContent = renderingSummary();
     card.appendChild(details);
   }
 

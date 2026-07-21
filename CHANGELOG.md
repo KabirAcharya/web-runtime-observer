@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 - 2026-07-21
+
+- Add opt-in `renderingDetails` for WebGL2 capability and renderer information.
+- Keep all capability checks local with no network requests or persistent state.
+
 ## 1.2.0 - 2026-07-21
 
 - Relaunch the project as Sparklify.
