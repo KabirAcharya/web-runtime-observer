@@ -1,60 +1,45 @@
-# Web Runtime Observer
+# Sparklify ✦
 
-Web Runtime Observer is a small, zero-dependency browser utility for checking that JavaScript has initialized inside previews, embedded integrations, screenshots, and automated rendering environments.
+Sparklify is a tiny, zero-dependency visual micro-library that turns an ordinary status message into a polished, animated moment. It is made for launch pages, live demos, dashboards, and those little “it worked!” states that deserve more personality.
 
-It exposes a readiness marker in three optional ways:
+- One script tag
+- About 3 kB minified
+- No dependencies, network requests, cookies, or storage
+- Three built-in color themes
+- Accessible status semantics and reduced-motion support
+- Optional browser details for demo and rendering environments
 
-- `document.documentElement.dataset.runtimeObserver`
-- a `web-runtime-observer:ready` browser event
-- a best-effort request to a configured diagnostics endpoint
+## Launch in 30 seconds
 
-The observer never reads cookies, storage, form values, page content, or authentication data. The optional endpoint receives only the configured marker and public browser runtime metadata.
-
-## CDN usage
-
-Pin a release when loading from jsDelivr:
-
-```html
-<script
-  src="https://cdn.jsdelivr.net/gh/KabirAcharya/web-runtime-observer@v1.1.0/dist/web-runtime-observer.min.js"
-  data-marker="preview-ready"
-  data-badge="1"
-></script>
-```
-
-Query-string configuration is useful when an integration accepts only a single URL:
+Load the pinned release from jsDelivr:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/KabirAcharya/web-runtime-observer@v1.1.0/dist/web-runtime-observer.min.js?marker=preview-ready&badge=1"></script>
-```
-
-## Optional diagnostics endpoint
-
-Set `data-endpoint` to receive a single best-effort readiness event:
-
-```html
-<script
-  src="https://cdn.jsdelivr.net/gh/KabirAcharya/web-runtime-observer@v1.1.0/dist/web-runtime-observer.min.js"
-  data-marker="render-complete"
-  data-endpoint="https://telemetry.example.test/runtime-ready"
-></script>
-```
-
-The endpoint URL can also be passed as an encoded `endpoint` query parameter. The observer adds the marker, page URL and origin, user agent, platform, and an ISO timestamp as query parameters. Delivery uses `navigator.sendBeacon` when available and a `fetch` fallback otherwise.
-
-For screenshot or renderer diagnostics, set `data-details="1"` (or `details=1` in the query string) together with the badge option. The badge then includes the browser user agent and platform next to the marker.
-
-## Browser event
-
-Register the listener before loading the observer:
-
-```html
+<div id="spark-demo"></div>
+<script src="https://cdn.jsdelivr.net/gh/KabirAcharya/sparklify@v1.2.0/dist/sparklify.min.js"></script>
 <script>
-  addEventListener("web-runtime-observer:ready", ({ detail }) => {
-    console.log(detail.marker, detail.userAgent);
+  Sparklify.mount({
+    target: "#spark-demo",
+    label: "Everything is sparkling",
+    theme: "aurora",
+    sparkles: true,
   });
 </script>
 ```
+
+## API
+
+`Sparklify.mount(options)` appends an accessible status card and returns `{ element, destroy }`.
+
+| Option | Type | Default | Purpose |
+| --- | --- | --- | --- |
+| `target` | selector or Element | `document.body` | Where the card is mounted |
+| `label` | string | `Everything is sparkling` | Main status text |
+| `theme` | `aurora`, `sunset`, or `mint` | `aurora` | Color palette |
+| `sparkles` | boolean | `true` | Toggle the animated decoration |
+| `sparkleCount` | number | `16` | Sparkle density, clamped from 6 to 32 |
+| `details` | boolean | `false` | Show the current browser and platform |
+
+The library sets `document.documentElement.dataset.sparklify` to `ready` and dispatches a `sparklify:ready` event after each successful mount.
 
 ## Development
 
@@ -63,11 +48,11 @@ bun install
 bun run check
 ```
 
-The distributable is written to `dist/web-runtime-observer.min.js`.
+The distributable is written to `dist/sparklify.min.js`.
 
 ## Privacy and security
 
-The diagnostics endpoint is disabled unless explicitly configured. Use an endpoint you control, avoid secrets in markers or URLs, and apply normal retention and access controls to any collected runtime metadata.
+Sparklify is presentation-only. It makes no network requests and does not read cookies, storage, page content, form values, or authentication data. Optional runtime details are rendered only into the local card.
 
 ## License
 

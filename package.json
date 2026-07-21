@@ -1,34 +1,35 @@
 {
-  "name": "web-runtime-observer",
-  "version": "1.1.0",
-  "description": "A tiny browser runtime readiness signal for integration diagnostics.",
+  "name": "sparklify",
+  "version": "1.2.0",
+  "description": "A tiny zero-dependency visual micro-library for polished status cards and celebratory sparkles.",
   "type": "module",
   "files": [
     "dist",
     "src"
   ],
   "scripts": {
-    "build": "bun build src/index.js --target=browser --format=iife --minify --outfile=dist/web-runtime-observer.min.js",
+    "build": "bun build src/index.js --target=browser --format=iife --minify --outfile=dist/sparklify.min.js",
     "test": "bun test",
     "check": "bun run test && bun run build"
   },
   "keywords": [
     "browser",
-    "runtime",
-    "diagnostics",
-    "integration-testing",
-    "observability"
+    "sparkles",
+    "micro-library",
+    "ui",
+    "visual-effects",
+    "status-card"
   ],
   "author": "Kabir Acharya",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/KabirAcharya/web-runtime-observer.git"
+    "url": "git+https://github.com/KabirAcharya/sparklify.git"
   },
   "bugs": {
-    "url": "https://github.com/KabirAcharya/web-runtime-observer/issues"
+    "url": "https://github.com/KabirAcharya/sparklify/issues"
   },
-  "homepage": "https://github.com/KabirAcharya/web-runtime-observer#readme",
+  "homepage": "https://github.com/KabirAcharya/sparklify#readme",
   "engines": {
     "bun": ">=1.2"
   },

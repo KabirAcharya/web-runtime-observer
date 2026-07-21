@@ -1,17 +1,21 @@
-export function readConfig(scriptUrl, dataset = {}) {
-  const url = new URL(scriptUrl);
+const THEMES = new Set(["aurora", "sunset", "mint"]);
+
+export function normalizeOptions(options = {}) {
+  const requestedCount = Number(options.sparkleCount ?? 16);
   return {
-    marker: dataset.marker || url.searchParams.get("marker") || "runtime-ready",
-    endpoint: dataset.endpoint || url.searchParams.get("endpoint") || "",
-    badge: (dataset.badge || url.searchParams.get("badge") || "") === "1",
-    details:
-      (dataset.details || url.searchParams.get("details") || "") === "1",
+    target: options.target ?? document.body,
+    label: String(options.label ?? "Everything is sparkling"),
+    details: options.details === true,
+    sparkles: options.sparkles !== false,
+    sparkleCount: Number.isFinite(requestedCount)
+      ? Math.min(32, Math.max(6, Math.round(requestedCount)))
+      : 16,
+    theme: THEMES.has(options.theme) ? options.theme : "aurora",
   };
 }
-export function buildEventUrl(endpoint, payload) {
-  const url = new URL(endpoint);
-  for (const [key, value] of Object.entries(payload)) {
-    if (value != null) url.searchParams.set(key, String(value));
-  }
-  return url.href;
+
+export function runtimeSummary(navigatorLike = navigator) {
+  const agent = navigatorLike.userAgent || "Unknown browser";
+  const platform = navigatorLike.platform || "Unknown platform";
+  return `${agent} · ${platform}`;
 }

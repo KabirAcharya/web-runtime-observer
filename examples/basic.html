@@ -3,19 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Web Runtime Observer example</title>
-    <script
-      src="../dist/web-runtime-observer.min.js"
-      data-marker="example-ready"
-      data-badge="1"
-    ></script>
+    <title>Sparklify launch example</title>
+    <style>
+      body { min-height: 100vh; display: grid; place-items: center; margin: 0; background: #050914; }
+      #spark-demo { width: min(560px, calc(100vw - 48px)); }
+    </style>
   </head>
   <body>
-    <h1>Web Runtime Observer</h1>
-    <p>Open the console and inspect the document dataset.</p>
+    <main id="spark-demo"></main>
+    <script src="../dist/sparklify.min.js"></script>
     <script>
-      addEventListener("web-runtime-observer:ready", ({ detail }) => {
-        console.log("Runtime observer ready", detail);
+      Sparklify.mount({
+        target: "#spark-demo",
+        label: "Sparklify is live",
+        theme: "aurora",
+        details: true,
       });
     </script>
   </body>
