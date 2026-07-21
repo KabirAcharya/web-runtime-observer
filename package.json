@@ -1,0 +1,36 @@
+{
+  "name": "web-runtime-observer",
+  "version": "1.0.0",
+  "description": "A tiny browser runtime readiness signal for integration diagnostics.",
+  "type": "module",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "bun build src/index.js --target=browser --format=iife --minify --outfile=dist/web-runtime-observer.min.js",
+    "test": "bun test",
+    "check": "bun run test && bun run build"
+  },
+  "keywords": [
+    "browser",
+    "runtime",
+    "diagnostics",
+    "integration-testing",
+    "observability"
+  ],
+  "author": "Kabir Acharya",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KabirAcharya/web-runtime-observer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KabirAcharya/web-runtime-observer/issues"
+  },
+  "homepage": "https://github.com/KabirAcharya/web-runtime-observer#readme",
+  "engines": {
+    "bun": ">=1.2"
+  },
+  "devDependencies": {}
+}

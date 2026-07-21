@@ -1,0 +1,8 @@
+# Changelog
+
+## 1.0.0 - 2026-07-21
+
+- Add DOM dataset and custom-event readiness signals.
+- Add optional visual badge for screenshot and rendering diagnostics.
+- Add opt-in best-effort diagnostics endpoint.
+- Add tests, CI, and a minified browser build.
