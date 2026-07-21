@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 - 2026-07-21
+
+- Add an opt-in details mode for visual browser and platform diagnostics.
+
 ## 1.0.0 - 2026-07-21
 
 - Add DOM dataset and custom-event readiness signals.

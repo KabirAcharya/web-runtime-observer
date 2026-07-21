@@ -16,7 +16,7 @@ Pin a release when loading from jsDelivr:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/gh/KabirAcharya/web-runtime-observer@v1.0.0/dist/web-runtime-observer.min.js"
+  src="https://cdn.jsdelivr.net/gh/KabirAcharya/web-runtime-observer@v1.1.0/dist/web-runtime-observer.min.js"
   data-marker="preview-ready"
   data-badge="1"
 ></script>
@@ -25,7 +25,7 @@ Pin a release when loading from jsDelivr:
 Query-string configuration is useful when an integration accepts only a single URL:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/KabirAcharya/web-runtime-observer@v1.0.0/dist/web-runtime-observer.min.js?marker=preview-ready&badge=1"></script>
+<script src="https://cdn.jsdelivr.net/gh/KabirAcharya/web-runtime-observer@v1.1.0/dist/web-runtime-observer.min.js?marker=preview-ready&badge=1"></script>
 ```
 
 ## Optional diagnostics endpoint
@@ -34,13 +34,15 @@ Set `data-endpoint` to receive a single best-effort readiness event:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/gh/KabirAcharya/web-runtime-observer@v1.0.0/dist/web-runtime-observer.min.js"
+  src="https://cdn.jsdelivr.net/gh/KabirAcharya/web-runtime-observer@v1.1.0/dist/web-runtime-observer.min.js"
   data-marker="render-complete"
   data-endpoint="https://telemetry.example.test/runtime-ready"
 ></script>
 ```
 
 The endpoint URL can also be passed as an encoded `endpoint` query parameter. The observer adds the marker, page URL and origin, user agent, platform, and an ISO timestamp as query parameters. Delivery uses `navigator.sendBeacon` when available and a `fetch` fallback otherwise.
+
+For screenshot or renderer diagnostics, set `data-details="1"` (or `details=1` in the query string) together with the badge option. The badge then includes the browser user agent and platform next to the marker.
 
 ## Browser event
 

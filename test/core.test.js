@@ -5,12 +5,13 @@ describe("readConfig", () => {
   test("reads query-string configuration", () => {
     expect(
       readConfig(
-        "https://cdn.example/observer.js?marker=preview-ready&endpoint=https%3A%2F%2Ftelemetry.example%2Fevent&badge=1",
+        "https://cdn.example/observer.js?marker=preview-ready&endpoint=https%3A%2F%2Ftelemetry.example%2Fevent&badge=1&details=1",
       ),
     ).toEqual({
       marker: "preview-ready",
       endpoint: "https://telemetry.example/event",
       badge: true,
+      details: true,
     });
   });
 
@@ -20,7 +21,12 @@ describe("readConfig", () => {
         marker: "dataset",
         badge: "0",
       }),
-    ).toEqual({ marker: "dataset", endpoint: "", badge: false });
+    ).toEqual({
+      marker: "dataset",
+      endpoint: "",
+      badge: false,
+      details: false,
+    });
   });
 });
 describe("buildEventUrl", () => {

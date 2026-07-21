@@ -4,6 +4,8 @@ export function readConfig(scriptUrl, dataset = {}) {
     marker: dataset.marker || url.searchParams.get("marker") || "runtime-ready",
     endpoint: dataset.endpoint || url.searchParams.get("endpoint") || "",
     badge: (dataset.badge || url.searchParams.get("badge") || "") === "1",
+    details:
+      (dataset.details || url.searchParams.get("details") || "") === "1",
   };
 }
 export function buildEventUrl(endpoint, payload) {

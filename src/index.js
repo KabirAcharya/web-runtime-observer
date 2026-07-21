@@ -20,7 +20,9 @@ if (script?.src) {
   if (config.badge) {
     const badge = document.createElement("output");
     badge.id = "web-runtime-observer-badge";
-    badge.textContent = config.marker;
+    badge.textContent = config.details
+      ? `${config.marker} | ${navigator.userAgent} | ${navigator.platform}`
+      : config.marker;
     badge.setAttribute("aria-live", "polite");
     badge.style.cssText = [
       "position:fixed",
@@ -33,6 +35,8 @@ if (script?.src) {
       "background:#eff6ff",
       "color:#1e3a8a",
       "font:600 16px/1.3 ui-monospace,monospace",
+      "max-width:90vw",
+      "overflow-wrap:anywhere",
     ].join(";");
     document.documentElement.appendChild(badge);
   }
